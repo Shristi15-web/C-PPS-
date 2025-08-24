@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>C Programs Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #1e1e2f;
+      color: white;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #2d2d44;
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+    }
+
+    .program-list button {
+      display: block;
+      width: 100%;
+      background: none;
+      border: none;
+      color: #ddd;
+      text-align: left;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .program-list button:hover {
+      background: #444;
+      color: #fff;
+    }
+
+    .unit-programs {
+      padding-left: 10px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      background-color: #27293d;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .answer, .output {
+      white-space: pre-wrap;
+      background-color: #1e1e2f;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .show-btn {
+      padding: 10px 20px;
+      background-color: #4e8cff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .show-btn:hover {
+      background-color: #3578e5;
+    }
+
+    input[type="number"], input[type="text"] {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      margin: 5px 0 10px;
+      width: 250px;
+    }
+
+    label {
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .user-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #2d2d44;
+  margin-bottom: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.user-name {
+  font-size: 16px;
+  color: #ddd;
+}
+
+.logout-btn {
+  background-color: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-left: auto;
+}
+
+.logout-btn:hover {
+  background-color: #e04343;
+}.resource-section {
+    margin-top: 30px;
+  }
+
+  .resource-section h3 {
+    margin-bottom: 10px;
+  }
+
+  .resource-section a {
+    color: #4e8cff;
+    text-decoration: none;
+    display: block;
+    margin: 5px 0;
+  }
+
+  .resource-section a:hover {
+    text-decoration: underline;
+  }
+
+    .logout-container {
+      position: fixed;
+      top: 10px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .logout-btn {
+      background-color: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .logout-btn:hover {
+      background-color: #e04343;
+    }
+
+    .toggle-custom-small {
+      background-color: #4e8cff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    .toggle-custom-small:hover {
+      background-color: #3578e5;
+    }
+
+    .resource-section {
+      margin-top: 30px;
+    }
+
+    .resource-section h3 {
+      margin-bottom: 10px;
+    }
+
+    .resource-section a {
+      color: #4e8cff;
+      text-decoration: none;
+      display: block;
+      margin: 5px 0;
+    }
+
+    .resource-section a:hover {
+      text-decoration: underline;
+    }
+/* Custom Code Section */
+.custom-code-section {
+      background-color: #2c2f4a;
+      padding: 20px;
+      border-radius: 12px;
+      width: 50%;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .custom-code-section h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #ffffff;
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+    }
+
+    .custom-code-section .tag {
+      font-size: 14px;
+      color: #bbb;
+      font-weight: normal;
+    }
+
+    .custom-code-box {
+      width: 93%;
+      padding: 12px;
+      background-color: #1e1e2f;
+      border: 1px solid #555;
+      color: #f8f8f2;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      border-radius: 8px;
+      resize: vertical;
+      margin-bottom: 15px;
+    }
+
+    .check-btn {
+      background-color: #4e8cff;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .check-btn:hover {
+      background-color: #3c72dd;
+    }
+
+    .custom-output-box {
+      margin-top: 15px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #1e1e2f;
+      color: #eee;
+      border-left: 5px solid;
+    }
+
+    .custom-output-box.success {
+      border-color: #3ddc84;
+      color: #3ddc84;
+      background-color: #223323;
+    }
+
+    .custom-output-box.error {
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+      background-color: #331f1f;
+    }
+
+
+
+
+  </style>
+</head>
+<body>
+  <div class="logout-container">
+   <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="user-header">
+      <div class="user-info">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Icon">
+       <div class="user-name" id="welcomeText">Welcome, Student</div>
+
+        <button class="toggle-custom-small" onclick="toggleCustomEditor()">🛠️</button>
+      </div>
+    </div>
+
+    <h2>C Programs</h2>
+    <div class="program-list">
+      <button onclick="toggleUnit('unit1')">▶ Unit 1: Basics</button>
+      <div id="unit1" class="unit-programs" style="display:none;">
+        <button onclick="loadProgram('reverse')">Reverse Number</button>
+        <button onclick="loadProgram('palindrome')">Palindrome</button>
+        <button onclick="loadProgram('operators')">Operators</button>
+         <button onclick="loadProgram('zerocheck')">Zero Check Division</button>
+         <button onclick="loadProgram('trig')">Trignometric and Log</button>
+         <button onclick="loadProgram('heron')">Area of triangle using Heron's Formula </button>
+      </div>
+
+      <button onclick="toggleUnit('unit2')">▶ Unit 2: Loops & Conditionals</button>
+      <div id="unit2" class="unit-programs" style="display:none;">
+        <button onclick="loadProgram('sumofdigits')">Sum of digits of the number </button>
+        <button onclick="loadProgram('prime')">Prime Number</button>
+        <button onclick="loadProgram('factorial')">Factorial</button>
+        <button onclick="loadProgram('fibonacci')">Fibonacci</button>
+         <button onclick="loadProgram('armstrong')">Armstrong </button>
+          <button onclick="loadProgram('matrixinput')">Matrix</button>
+             <button onclick="loadProgram('ap')">Arithmetic Progression</button>
+             <button onclick="loadProgram('switchcalc')">Calculator using switch case </button>
+      </div>
+
+      <button onclick="toggleUnit('unit3')">▶ Unit 3: Arrays & Sorting</button>
+      <div id="unit3" class="unit-programs" style="display:none;">
+        <button onclick="loadProgram('minmax')">Minimum and Maximum in an Array</button>
+        <button onclick="loadProgram('arraysum')">Sum of an Array</button>
+        <button onclick="loadProgram('reversearray')">Reverse Array</button>
+        <button onclick="loadProgram('linearsearch')">Linear Search</button>
+         <button onclick="loadProgram('linearsearchsorted')">Linear search in Sorted array</button>
+         <button onclick="loadProgram('binarysearch')">Binary Search</button>
+        <button onclick="loadProgram('bubblesort')">Bubble Sort</button>
+         <button onclick="loadProgram('selectionsort')">Selection Sort</button>
+         <button onclick="loadProgram('insertionsort')">Insertion Sort</button>
+          <button onclick="loadProgram('diagonalsum')">Sum of diagonal element in an array</button>
+           <button onclick="loadProgram('wordcount')">Number of words in a sentence</button>
+            <button onclick="loadProgram('vowelsconsonants')">Number of vowels and consonants in a sentence</button>
+        
+      </div>
+
+      <button onclick="toggleUnit('unit4')">▶ Unit 4: Functions & Recursion</button>
+      <div id="unit4" class="unit-programs" style="display:none;">
+        <button onclick="loadProgram('factorialag')">Factorial (Recursion)</button>
+        <button onclick="loadProgram('fibonacciag')">Fibonacci (Recursion)</button>
+        <button onclick="loadProgram('primeag')">Prime Number (Recursion)</button>
+        <button onclick="loadProgram('ackermann')">Ackermann (Recursion)</button>
+        <button onclick="loadProgram('raise')">Raise to given power (Recursion)</button>
+        
+
+
+      </div>
+
+      <button onclick="toggleUnit('unit5')">▶ Unit 5: Pointers & File Handling</button>
+      <div id="unit5" class="unit-programs" style="display:none;">
+        <button onclick="loadProgram('pointerarray')">Pointer with Array</button>
+        <button onclick="loadProgram('pointerreverse')">Use Pointer to reverse an array</button>
+        <button onclick="loadProgram('pointerbbsort')">Using Pointer for Bubble sort</button>
+        <button onclick="loadProgram('filecompare')">File Compare</button>
+        <button onclick="loadProgram('wordcheck')">Check the word in file</button>
+      </div>
+       <div class="resource-section">
+        <h3>📚 Resources</h3>
+        <a href="https://example.com/pyqs.pdf" target="_blank">Previous Year Questions (PDF)</a>
+        <a href="https://youtube.com/playlist?list=ABC123" target="_blank">📺 Video Tutorials on C Programming</a>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="question" id="question">Click on a program to view it here.</div>
+    <button class="show-btn" onclick="toggleAnswer()">Show Code & Input</button>
+<!-- For filecompare -->
+<div id="fileCompareBox" style="display: none;">
+  <label>Enter File 1 content (simulate):</label><br />
+  <input type="text" id="file1Input" placeholder="e.g. Hello World" /><br />
+  <label>Enter File 2 content (simulate):</label><br />
+  <input type="text" id="file2Input" placeholder="e.g. Hello World" />
+</div>
+
+<!-- For wordcheck -->
+<div id="wordCheckBox" style="display: none;">
+  <label>Enter File Text (simulate):</label><br />
+  <input type="text" id="fileTextInput" placeholder="e.g. apple banana apple" /><br />
+  <label>Enter Word to Search:</label><br />
+  <input type="text" id="wordInput" placeholder="e.g. apple" />
+</div>
+<div id="stringc" style="display: none;">
+  <label>Enter the sentence:</label><br />
+  <input type="text" id="fileText" placeholder="e.g. apple banana apple" /><br />
+</div>
+
+
+    <div id="inputSection" style="margin-top: 20px; display: none;">
+      <div id="singleInputBox">
+        <label>Enter number:</label><br />
+        <input type="number" id="userInput" placeholder="e.g. 5" />
+      </div>
+
+      <div id="arrayKeyBox" style="display: none;">
+        <label>Enter array (comma-separated):</label><br />
+        <input type="text" id="arrayInput" placeholder="e.g. 5, 3, 8, 1" /><br />
+        <div id="keyInputWrapper">
+          <label>Enter element to search:</label><br />
+          <input type="number" id="keyInput" placeholder="e.g. 8" />
+        </div>
+      </div>
+
+      <div id="twoInputBox" style="display: none;">
+        <label>Enter first number:</label><br />
+        <input type="number" id="num1" placeholder="e.g. 10" /><br />
+        <label>Enter second number:</label><br />
+        <input type="number" id="num2" placeholder="e.g. 5" />
+      </div>
+
+<div id="operatorSelectBox" style="display: none;">
+  <label>Select operator type:</label><br />
+  <select id="operatorType" onchange="updateOperatorCode()">
+  <option value="arithmetic">Arithmetic</option>
+  <option value="relational">Relational</option>
+  <option value="logical">Logical</option>
+  <option value="bitwise">Bitwise</option>
+</select>
+
+</div>
+
+
+      
+  <div id="trigInputBox" style="display: none;">
+  <label>Enter angle in degrees:</label><br />
+  <input type="number" id="angleInput" placeholder="e.g. 45" />
+</div>
+
+      <button class="show-btn" onclick="runProgram()">Run</button>
+    </div>
+    
+
+    <div class="answer" id="answerBox"></div>
+    <div class="output" id="outputBox"></div>
+  </div> 
+
+
+
+   
+
+    <!-- Custom Code Box (Initially Hidden) -->
+    <div id="customCodeSection" class="custom-code-section" style="display: none;">
+      <h3>Check Syntax of your Code <span class="tag"></span></h3>
+      <textarea id="customCode" rows="12" placeholder="#include <stdio.h>\nint main() {\n  // your code here\n}" class="custom-code-box"></textarea>
+      <button class="check-btn" onclick="checkCustomCode()">Check Syntax</button>
+      <div id="customOutput" class="custom-output-box" style="display: none;"></div>
+    </div>
+
+
+
+  <script>
+     function toggleCustomEditor() {
+      const section = document.getElementById('customCodeSection');
+      section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function toggleAnswer() {
+      const outputBox = document.getElementById('answerBox');
+      outputBox.style.display = outputBox.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function checkCustomCode() {
+      const code = document.getElementById('customCode').value;
+      const output = document.getElementById('customOutput');
+      output.style.display = 'block';
+
+      if (code.includes('main') && code.includes('{') && code.includes('}')) {
+        output.textContent = '✅ Code looks syntactically correct (basic validation only).';
+        output.className = 'custom-output-box success';
+      } else {
+        output.textContent = '❌ Code has a syntax error or is incomplete.';
+        output.className = 'custom-output-box error';
+      }
+    }
+   function checkCustomCode() {
+  const code = document.getElementById("customCode").value;
+  const outputDiv = document.getElementById("customOutput");
+  outputDiv.style.display = "block";
+
+  if (code.trim() === "") {
+    outputDiv.innerHTML = "⚠️ Please enter some code.";
+    outputDiv.style.color = "#ffc107";
+    return;
+  }
+
+  let errors = [];
+
+  // Basic checks
+  if (!code.includes("main")) errors.push("Missing 'main()' function.");
+  if (!code.includes("#include")) errors.push("Missing '#include' directive.");
+  if ((code.match(/{/g) || []).length !== (code.match(/}/g) || []).length)
+    errors.push("Unmatched number of opening and closing braces.");
+  if (!/return\s+0\s*;/.test(code)) errors.push("Missing 'return 0;'");
+  
+  // Semicolon checks (naive line-wise)
+  const lines = code.split("\n");
+  lines.forEach((line, i) => {
+    const trimmed = line.trim();
+    if (
+      trimmed !== "" &&
+      !trimmed.startsWith("#") &&
+      !trimmed.startsWith("//") &&
+      !trimmed.endsWith(";") &&
+      !trimmed.endsWith("{") &&
+      !trimmed.endsWith("}") &&
+      !trimmed.includes("main") &&
+      !trimmed.includes("if") &&
+      !trimmed.includes("else") &&
+      !trimmed.includes("for") &&
+      !trimmed.includes("while") &&
+      !trimmed.includes("switch")
+    ) {
+      errors.push(`Possible missing semicolon at line ${i + 1}: "${trimmed}"`);
+    }
+  });
+
+  // Show result
+  if (errors.length > 0) {
+    outputDiv.innerHTML = `<span style="color:#ff6b6b">🚫 Issues Detected:</span><br><ul><li>` + errors.join("</li><li>") + "</li></ul>";
+  } else {
+    outputDiv.innerHTML = `<span style="color:#3ddc84">✅ Code looks syntactically correct (basic validation only).</span>`;
+  }
+}
+
+
+    let currentProgram = "";
+
+    const programs = {
+      sum: {
+        question: "Write a C program to calculate sum of n numbers.",
+        answer: `#include <stdio.h>\nint main() {\n  int n, i, sum = 0, num;\n  printf("Enter how many numbers: ");\n  scanf("%d", &n);\n  for(i = 1; i <= n; i++) {\n    printf("Enter number %d: ", i);\n    scanf("%d", &num);\n    sum += num;\n  }\n  printf("Sum = %d\\n", sum);\n  return 0;\n}`
+      },
+      reverse: {
+        question: "Write a C program to reverse a number.",
+        answer: `#include <stdio.h>\nint main() {\n  int num, reversed = 0;\n  printf("Enter a number: ");\n  scanf("%d", &num);\n  while(num != 0) {\n    reversed = reversed * 10 + (num % 10);\n    num = num / 10;\n  }\n  printf("Reversed number = %d", reversed);\n  return 0;\n}`
+      },
+      palindrome: {
+        question: "Write a C program to check whether a number is palindrome.",
+        answer: `#include <stdio.h>\nint main() {\n  int n, reversed = 0, remainder, original;\n  printf("Enter an integer: ");\n  scanf("%d", &n);\n  original = n;\n  while(n != 0) {\n    remainder = n % 10;\n    reversed = reversed * 10 + remainder;\n    n /= 10;\n  }\n  if (original == reversed)\n    printf("%d is a palindrome.", original);\n  else\n    printf("%d is not a palindrome.", original);\n  return 0;\n}`
+      },
+      factorial: {
+        question: "Write a C program to calculate factorial of a number.",
+        answer: `#include <stdio.h>\nint main() {\n  int n, i, fact = 1;\n  printf("Enter a number: ");\n  scanf("%d", &n);\n  for(i = 1; i <= n; ++i) {\n    fact *= i;\n  }\n  printf("Factorial = %d", fact);\n  return 0;\n}`
+      },
+      fibonacci: {
+        question: "Write a C program to display the Fibonacci series.",
+        answer: `#include <stdio.h>\nint main() {\n  int n, i, a = 0, b = 1, c;\n  printf("Enter the number of terms: ");\n  scanf("%d", &n);\n  printf("Fibonacci Series: ");\n  for(i = 0; i < n; i++) {\n    printf("%d ", a);\n    c = a + b;\n    a = b;\n    b = c;\n  }\n  return 0;\n}`
+      },
+      operators: {
+        question: "Write a C program to perform operations with the operators(Arithmetic || Logical || Bitwise ).",
+        answer: `#include <stdio.h>
+
+int main() {
+    int a, b;
+
+    printf("Enter two integers:\n");
+    scanf("%d %d", &a, &b);
+
+    // Arithmetic Operations
+    printf("\n--- Arithmetic Operations ---\n");
+    printf("a + b = %d\n", a + b);
+    printf("a - b = %d\n", a - b);
+    printf("a * b = %d\n", a * b);
+    printf("a / b = %d\n", b != 0 ? a / b : 0);  // Avoid division by 0
+    printf("a %% b = %d\n", b != 0 ? a % b : 0);
+
+    // Relational Operations
+    printf("\n--- Relational Operations ---\n");
+    printf("a == b : %d\n", a == b);
+    printf("a != b : %d\n", a != b);
+    printf("a > b  : %d\n", a > b);
+    printf("a < b  : %d\n", a < b);
+    printf("a >= b : %d\n", a >= b);
+    printf("a <= b : %d\n", a <= b);
+
+    // Logical Operations
+    printf("\n--- Logical Operations ---\n");
+    printf("a && b : %d\n", a && b);
+    printf("a || b : %d\n", a || b);
+    printf("!a     : %d\n", !a);
+    printf("!b     : %d\n", !b);
+
+    // Bitwise Operations
+    printf("\n--- Bitwise Operations ---\n");
+    printf("a & b  = %d\n", a & b);
+    printf("a | b  = %d\n", a | b);
+    printf("a ^ b  = %d\n", a ^ b);
+    printf("~a     = %d\n", ~a);
+    printf("a << 1 = %d\n", a << 1);
+    printf("b >> 1 = %d\n", b >> 1);
+
+    // Assignment Operations
+    printf("\n--- Assignment Operations ---\n");
+    int x = a;
+    x += b;
+    printf("x += b : %d\n", x);
+    x = a;
+    x -= b;
+    printf("x -= b : %d\n", x);
+    x = a;
+    x *= b;
+    printf("x *= b : %d\n", x);
+    x = a;
+    x /= (b != 0 ? b : 1);
+    printf("x /= b : %d\n", x);
+    x = a;
+    x %= (b != 0 ? b : 1);
+    printf("x %%= b: %d\n", x);
+
+    return 0;
+}
+`
+      },
+      zerocheck: {
+        question: "Write a C program to do the divison by zero check method .",
+        answer: `#include <stdio.h>
+
+int main() {
+    float num1, num2, result;
+
+    printf("Enter the numerator: ");
+    scanf("%f", &num1);
+
+    printf("Enter the denominator: ");
+    scanf("%f", &num2);
+
+    // Check if denominator is zero
+    if (num2 == 0) {
+        printf("Error: Division by zero is not allowed.\n");
+    } else {
+        result = num1 / num2;
+        printf("Result = %.2f\n", result);
+    }
+
+    return 0;
+}
+`
+      },
+       linearsearch: {
+        question: "Write a C program to perform linear search.",
+        answer: `#include <stdio.h>
+int main() {
+    int arr[100], n, key, i, found = 0;
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+    for(i = 0; i < n; i++) {
+        if(arr[i] == key) {
+            printf("Element found at index %d\\n", i);
+            found = 1;
+            break;
+        }
+    }
+    if(!found)
+        printf("Element not found.\\n");
+    return 0;
+}`
+ },
+      binarysearch: {
+        question: "Write a C program to perform binary search.",
+        answer: `#include <stdio.h>
+int main() {
+    int arr[100], n, key, i;
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+    printf("Enter %d elements in sorted order:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+    int low = 0, high = n - 1, mid;
+    while (low <= high) {
+        mid = (low + high) / 2;
+        if (arr[mid] == key) {
+            printf("Element found at index %d", mid);
+            return 0;
+        } else if (arr[mid] < key) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    printf("Element not found");
+    return 0;
+}`
+      },
+         bubblesort: {
+        question: "Write a C program to perform bubble sort.",
+        answer: `#include <stdio.h>
+int main() {
+    int arr[100], n, i, j, temp;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for(i = 0; i < n; i++)
+        scanf("%d", &arr[i]);
+    for(i = 0; i < n-1; i++) {
+        for(j = 0; j < n-i-1; j++) {
+            if(arr[j] > arr[j+1]) {
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+    printf("Sorted array: ");
+    for(i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    return 0;
+}`
+      },
+       reversearray: {
+        question: "Write a C program to reverse the array.",
+        answer: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, temp;
+
+    // Input section
+    printf("Enter the number of elements in the array: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Reversing the array
+    for(i = 0; i < n / 2; i++) {
+        temp = arr[i];
+        arr[i] = arr[n - i - 1];
+        arr[n - i - 1] = temp;
+    }
+
+    // Output section
+    printf("Reversed array:\n");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+`
+      },
+       pointerarray: {
+        question: "Write a C program to declare an array and use pointer to print all elements.",
+        answer: `#include <stdio.h>
+
+int main() {
+    int arr[5], *ptr;
+    printf("Enter 5 elements:\n");
+
+    for(int i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    ptr = arr; // points to first element
+
+    printf("Elements using pointer:\n");
+    for(int i = 0; i < 5; i++) {
+        printf("%d ", *(ptr + i));
+    }
+
+    return 0;
+}
+
+`
+      },
+       pointerreverse: {
+        question: " WAP using pointer to reverse an array.",
+        answer: `#include <stdio.h>
+
+int main() {
+    int arr[5], *start, *end, temp;
+
+    printf("Enter 5 elements:\n");
+    for(int i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    start = arr;
+    end = arr + 4;
+
+    while(start < end) {
+        temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+
+    printf("Reversed array:\n");
+    for(int i = 0; i < 5; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+
+
+`
+      },
+       pointerbbsort: {
+        question: " WAP using pointer to reverse an array.",
+        answer: `#include <stdio.h>
+
+void bubbleSort(int *arr, int n) {
+    int temp;
+    for(int i = 0; i < n - 1; i++) {
+        for(int j = 0; j < n - i - 1; j++) {
+            if(*(arr + j) > *(arr + j + 1)) {
+                // Swap using pointers
+                temp = *(arr + j);
+                *(arr + j) = *(arr + j + 1);
+                *(arr + j + 1) = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int arr[5] = {64, 25, 12, 22, 11};
+    int n = 5;
+
+    printf("Original array: ");
+    for(int i = 0; i < n; i++) {
+        printf("%d ", *(arr + i));
+    }
+
+    bubbleSort(arr, n);
+
+    printf("\nSorted array: ");
+    for(int i = 0; i < n; i++) {
+        printf("%d ", *(arr + i));
+    }
+
+    return 0;
+}
+
+
+
+`
+      },
+      filecompare: {
+        question: " WAP to compare contents of two files and check whether they are same or not.",
+        answer: `#include <stdio.h>
+
+int main() {
+    FILE *fp1, *fp2;
+    char ch1, ch2;
+
+    fp1 = fopen("file1.txt", "r");
+    fp2 = fopen("file2.txt", "r");
+
+    if(fp1 == NULL || fp2 == NULL) {
+        printf("Error opening files.\n");
+        return 1;
+    }
+
+    int same = 1;
+    while((ch1 = fgetc(fp1)) != EOF && (ch2 = fgetc(fp2)) != EOF) {
+        if(ch1 != ch2) {
+            same = 0;
+            break;
+        }
+    }
+
+    // Check if both reached EOF
+    if (ch1 != ch2) same = 0;
+
+    if(same)
+        printf("Files are the same.\n");
+    else
+        printf("Files are different.\n");
+
+    fclose(fp1);
+    fclose(fp2);
+    return 0;
+}
+
+
+
+`
+      },
+        wordcheck: {
+        question: " WAP to check weather a given word exists in the file or not.If YES then count its occurences.",
+        answer: `#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *fp;
+    char word[100], temp[100];
+    int count = 0;
+
+    printf("Enter word to search: ");
+    scanf("%s", word);
+
+    fp = fopen("file.txt", "r");
+
+    if(fp == NULL) {
+        printf("File cannot be opened.\n");
+        return 1;
+    }
+
+    while(fscanf(fp, "%s", temp) != EOF) {
+        if(strcmp(word, temp) == 0) {
+            count++;
+        }
+    }
+
+    if(count > 0)
+        printf("Word '%s' found %d times.\n", word, count);
+    else
+        printf("Word '%s' not found.\n", word);
+
+    fclose(fp);
+    return 0;
+}
+
+
+
+`
+      },
+
+      armstrong:{
+        question:"WAP to check weather the given number is armstrong or not .",
+        answer:`#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int num, originalNum, remainder, result = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    originalNum = num;
+
+    while (originalNum != 0) {
+        remainder = originalNum % 10;
+        result += remainder * remainder * remainder;  // Cube of each digit
+        originalNum /= 10;
+    }
+
+    if (result == num)
+        printf("%d is an Armstrong number.\n", num);
+    else
+        printf("%d is not an Armstrong number.\n", num);
+
+    return 0;
+}
+`
+      },
+      selectionsort: {
+  question: "Write a C program to sort an array using Selection Sort.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, j, minIndex, temp;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    for(i = 0; i < n - 1; i++) {
+        minIndex = i;
+        for(j = i + 1; j < n; j++) {
+            if(arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        temp = arr[i];
+        arr[i] = arr[minIndex];
+        arr[minIndex] = temp;
+    }
+
+    printf("Sorted array: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}`
+},
+linearsearchsorted: {
+  question: "Write a C program to perform linear search in a sorted array.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, key, i, found = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d sorted elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    for(i = 0; i < n; i++) {
+        if(arr[i] == key) {
+            found = 1;
+            break;
+        }
+        if(arr[i] > key) break;
+    }
+
+    if(found)
+        printf("%d found at position %d\\n", key, i + 1);
+    else
+        printf("%d not found in the array.\\n", key);
+
+    return 0;
+}`
+},insertionsort: {
+  question: "Write a C program to sort an array using Insertion Sort.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, j, key;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    for(i = 1; i < n; i++) {
+        key = arr[i];
+        j = i - 1;
+
+        while(j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+
+    printf("Sorted array: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}`
+},minmax: {
+  question: "Write a C program to find the minimum and maximum in an array.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, min, max;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    min = max = arr[0];
+
+    for(i = 1; i < n; i++) {
+        if(arr[i] < min)
+            min = arr[i];
+        if(arr[i] > max)
+            max = arr[i];
+    }
+
+    printf("Minimum element = %d\\n", min);
+    printf("Maximum element = %d\\n", max);
+
+    return 0;
+}`
+},
+arraysum: {
+  question: "Write a C program to find the sum of all elements in an array.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int arr[100], n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+        sum += arr[i];
+    }
+
+    printf("Sum of all elements = %d\\n", sum);
+
+    return 0;
+}`
+},prime: {
+  question: "Write a C program to check whether a number is prime or not.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int num, i, isPrime = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num <= 1) {
+        isPrime = 0;
+    } else {
+        for (i = 2; i <= num / 2; i++) {
+            if (num % i == 0) {
+                isPrime = 0;
+                break;
+            }
+        }
+    }
+
+    if (isPrime)
+        printf("%d is a Prime Number.\\n", num);
+    else
+        printf("%d is not a Prime Number.\\n", num);
+
+    return 0;
+}`
+},
+matrixinput: {
+  question: "Write a C program to declare a 3x3 matrix, initialize it to 0, take user input, and print the matrix.",
+  answer: `#include <stdio.h>
+
+int main() {
+    int matrix[3][3];
+    int i, j;
+
+    // Step 1: Initialize to zero
+    for(i = 0; i < 3; i++) {
+        for(j = 0; j < 3; j++) {
+            matrix[i][j] = 0;
+        }
+    }
+
+    // Step 2: Input values
+    printf("Enter 9 elements for the 3x3 matrix:\\n");
+    for(i = 0; i < 3; i++) {
+        for(j = 0; j < 3; j++) {
+            printf("Enter value for position [%d][%d]: ", i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // Step 3: Print the matrix
+    printf("\\nThe 3x3 Matrix is:\\n");
+    for(i = 0; i < 3; i++) {
+        for(j = 0; j < 3; j++) {
+            printf("%d\\t", matrix[i][j]);
+        }
+        printf("\\n");
+    }
+
+    return 0;
+}`
+},heron: {
+    question: "WAP to calculate area of triangle using Heron's formula.",
+    answer: `#include <stdio.h>
+#include <math.h>
+int main() {
+  float a, b, c, s, area;
+  printf("Enter three sides of triangle: ");
+  scanf("%f %f %f", &a, &b, &c);
+  s = (a + b + c) / 2;
+  area = sqrt(s * (s - a) * (s - b) * (s - c));
+  printf("Area of triangle = %.2f", area);
+  return 0;
+}`
+  },
+
+  ap: {
+    question: "WAP to print an Arithmetic Progression (A.P.).",
+    answer: `#include <stdio.h>
+int main() {
+  int a, d, n, i, term;
+  printf("Enter first term, common difference, and number of terms: ");
+  scanf("%d %d %d", &a, &d, &n);
+  printf("Arithmetic Progression: ");
+  for(i = 0; i < n; i++) {
+    term = a + i * d;
+    printf("%d ", term);
+  }
+  return 0;
+}`
+  },
+
+  trig: {
+    question: "WAP to find sin(x), cos(x), tan(x), log(x) of angle in degrees.",
+    answer: `#include <stdio.h>
+#include <math.h>
+#define PI 3.14159265
+int main() {
+  double x;
+  printf("Enter angle in degrees: ");
+  scanf("%lf", &x);
+  double radians = x * (PI / 180);
+  printf("sin(%.2lf) = %.2lf\n", x, sin(radians));
+  printf("cos(%.2lf) = %.2lf\n", x, cos(radians));
+  printf("tan(%.2lf) = %.2lf\n", x, tan(radians));
+  printf("log(%.2lf) = %.2lf\n", x, log(x));
+  return 0;
+}`
+  },
+
+  switchcalc: {
+    question: "WAP for calculator using switch case.",
+    answer: `#include <stdio.h>
+int main() {
+  char op;
+  float a, b;
+  printf("Enter operator (+, -, *, /): ");
+  scanf(" %c", &op);
+  printf("Enter two operands: ");
+  scanf("%f %f", &a, &b);
+  switch(op) {
+    case '+': printf("%.2f + %.2f = %.2f", a, b, a + b); break;
+    case '-': printf("%.2f - %.2f = %.2f", a, b, a - b); break;
+    case '*': printf("%.2f * %.2f = %.2f", a, b, a * b); break;
+    case '/':
+      if (b != 0)
+        printf("%.2f / %.2f = %.2f", a, b, a / b);
+      else
+        printf("Division by zero not allowed");
+      break;
+    default: printf("Invalid operator");
+  }
+  return 0;
+}`
+  },
+
+  diagonalsum: {
+    question: "WAP to calculate sum of diagonal elements of a square matrix.",
+    answer: `#include <stdio.h>
+int main() {
+  int n, i, j, matrix[10][10], sum = 0;
+  printf("Enter size of square matrix: ");
+  scanf("%d", &n);
+  printf("Enter matrix elements:\n");
+  for(i = 0; i < n; i++) {
+    for(j = 0; j < n; j++) {
+      scanf("%d", &matrix[i][j]);
+      if(i == j) sum += matrix[i][j];
+    }
+  }
+  printf("Sum of main diagonal = %d", sum);
+  return 0;
+}`
+  },
+
+  wordcount: {
+    question: "WAP to count number of words in a sentence.",
+    answer: `#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200];
+    int i, count = 1;
+
+    printf("Enter a sentence: ");
+    fgets(str,sizeof(str),stdin);
+
+    // Trim leading whitespace
+    while (str[0] == ' ') {
+        memmove(str, str + 1, strlen(str));
+    }
+
+    for (i = 0; str[i] != '\0'; i++) {
+        // Check for space between two words
+        if (str[i] == ' ' && str[i+1] != ' ' && str[i+1] != '\0' && str[i+1] != '\n') {
+            count++;
+        }
+    }
+    // Edge case: empty string or only spaces
+    if (strlen(str) <= 1 || str[0] == '\n') {
+        count = 0;
+    }
+    printf("Number of words = %d\n", count);
+    return 0;
+}
+`
+  },
+  vowelsconsonants: {
+    question: "WAP to count vowels and consonants in a sentence.",
+    answer: `#include <stdio.h>
+#include <ctype.h>
+int main() {
+  char str[200];
+  int vowels = 0, consonants = 0, i;
+  printf("Enter a sentence: ");
+  fgets(str, sizeof(str), stdin);
+  for(i = 0; str[i] != '\0'; i++) {
+    char ch = tolower(str[i]);
+    if(ch >= 'a' && ch <= 'z') {
+      if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+        vowels++;
+      else
+        consonants++;
+    }
+  }
+  printf("Vowels: %d\nConsonants: %d", vowels, consonants);
+  return 0;
+}`
+  },
+  sumofdigits: {
+    question: "WAP to count vowels and consonants in a sentence.",
+    answer: `#include <stdio.h>
+
+int main() {
+    int num, sum = 0, digit;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    while (num != 0) {
+        digit = num % 10;
+        sum += digit;
+        num /= 10;
+    }
+
+    printf("Sum of digits = %d\n", sum);
+
+    return 0;
+}
+`
+  },
+   factorialag: {
+    question: "WAP to find factorial using recursion.",
+    answer: `#include <stdio.h>
+
+int factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    printf("Factorial = %d\n", factorial(num));
+    return 0;
+}
+
+`
+  },
+  fibonacciag: {
+    question: "WAP to find fibonacci series using recursion.",
+    answer: `#include <stdio.h>
+
+int fibonacci(int n) {
+    if (n == 0)
+        return 0;
+    if (n == 1)
+        return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main() {
+    int terms;
+    printf("Enter number of terms: ");
+    scanf("%d", &terms);
+
+    printf("Fibonacci Series: ");
+    for (int i = 0; i < terms; i++) {
+        printf("%d ", fibonacci(i));
+    }
+    return 0;
+}
+
+`
+  },
+  primeag: {
+    question: "WAP to find weather number is prime or not using recursion.",
+    answer: `#include <stdio.h>
+
+int isPrime(int n, int i) {
+    if (n <= 2)
+        return (n == 2);
+    if (n % i == 0)
+        return 0;
+    if (i * i > n)
+        return 1;
+    return isPrime(n, i + 1);
+}
+
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (isPrime(num, 2))
+        printf("%d is a Prime Number\n", num);
+    else
+        printf("%d is not a Prime Number\n", num);
+    return 0;
+}
+
+`
+  },
+   ackermann: {
+    question: "WAP to display  Ackerman Function.",
+    answer: `#include <stdio.h>
+
+// Ackermann function definition
+int ackermann(int m, int n) {
+    if (m == 0)
+        return n + 1;
+    else if (m > 0 && n == 0)
+        return ackermann(m - 1, 1);
+    else
+        return ackermann(m - 1, ackermann(m, n - 1));
+}
+
+int main() {
+    int m, n;
+    printf("Enter values for m and n: ");
+    scanf("%d %d", &m, &n);
+
+    printf("Ackermann(%d, %d) = %d\n", m, n, ackermann(m, n));
+    return 0;
+}
+`
+  },
+   raise: {
+    question: "WAP to raise a number to a given power.",
+    answer: `#include <stdio.h>
+
+// Recursive function to calculate power
+int power(int base, int exponent) {
+  if (exponent == 0)
+    return 1;
+  else
+    return base * power(base, exponent - 1);
+}
+
+int main() {
+  int base, exponent;
+
+  printf("Enter base number: ");
+  scanf("%d", &base);
+
+  printf("Enter exponent: ");
+  scanf("%d", &exponent);
+
+  int result = power(base, exponent);
+
+  printf("%d raised to the power %d is: %d\n", base, exponent, result);
+
+  return 0;
+}
+
+
+
+`
+  },};
+
+    function toggleUnit(unitId) {
+      const unit = document.getElementById(unitId);
+      unit.style.display = unit.style.display === "none" ? "block" : "none";
+    }
+
+    function loadProgram(key) {
+      currentProgram = key;
+      document.getElementById("question").textContent = programs[key].question;
+      document.getElementById("answerBox").textContent = programs[key].answer;
+      document.getElementById("answerBox").style.display = "none";
+      document.getElementById("outputBox").style.display = "none";
+      document.getElementById("inputSection").style.display = "none";
+      document.getElementById('trigInputBox').style.display = "none";
+
+      
+    }
+
+    function toggleAnswer() {
+  const answerBox = document.getElementById('answerBox');
+  const inputSection = document.getElementById('inputSection');
+  const outputBox = document.getElementById('outputBox');
+  const singleInputBox = document.getElementById('singleInputBox');
+  const arrayKeyBox = document.getElementById('arrayKeyBox');
+   const stringc= document.getElementById('stringc');
+  const keyInputWrapper = document.getElementById('keyInputWrapper');
+  const twoInputBox = document.getElementById('twoInputBox');
+  const operatorSelectBox = document.getElementById('operatorSelectBox');
+  const fileCompareBox = document.getElementById("fileCompareBox");
+  const wordCheckBox = document.getElementById("wordCheckBox");
+ const trigInputBox=document.getElementById("trigInputBox");
+  // Show main answer/input sections and hide output initially
+  answerBox.style.display = 'block';
+  inputSection.style.display = 'block';
+  outputBox.style.display = 'none';
+
+  // Reset all input sections
+  singleInputBox.style.display = 'none';
+  arrayKeyBox.style.display = 'none';
+  keyInputWrapper.style.display = 'none';
+  twoInputBox.style.display = 'none';
+  operatorSelectBox.style.display = 'none';
+  fileCompareBox.style.display = "none";
+  wordCheckBox.style.display = "none";
+  stringc.style.display="none";
+
+  // Show relevant input sections based on currentProgram
+  if (currentProgram === "linearsearch" || currentProgram === "binarysearch"||currentProgram==="linearsearchsorted") {
+    arrayKeyBox.style.display = 'block';
+    keyInputWrapper.style.display = 'block';
+  } else if (currentProgram === "bubblesort" || currentProgram === "reversearray"|| currentProgram==="selectionsort"|| currentProgram==="insertionsort"|| currentProgram==="minmax"|| currentProgram==="arraysum"|| currentProgram==="matrixinput" || currentProgram==="diagonalsum") {
+    arrayKeyBox.style.display = 'block';
+  } else if (currentProgram === "operators") {
+    twoInputBox.style.display = 'block';
+    operatorSelectBox.style.display = 'block';
+  } else if (currentProgram === "zerocheck" || currentProgram==="sum") {
+    twoInputBox.style.display = 'block';
+  } else if (
+    currentProgram === "pointerarray" ||
+    currentProgram === "pointerreverse" ||
+    currentProgram === "pointerbbsort"
+  ) {
+    arrayKeyBox.style.display = 'block';
+  } else if (currentProgram === "filecompare") {
+    fileCompareBox.style.display = "block";
+  } else if (currentProgram === "wordcheck") {
+    wordCheckBox.style.display = "block";
+  }
+ else if (currentProgram === "operators" || currentProgram === "heron" || currentProgram === "ap" || currentProgram === "switchcalc") {
+    twoInputBox.style.display = 'block';}
+   else if (currentProgram === "wordcount" || currentProgram === "vowelsconsonants") {
+  stringc.style.display = "block";
+  singleInputBox.style.display = "none";
+  arrayKeyBox.style.display = "none";
+  twoInputBox.style.display = "none";
+  fileCompareBox.style.display = "none";
+  wordCheckBox.style.display = "none";
+  operatorSelectBox.style.display = "none";
+}
+
+else if (currentProgram === "ackermann" || currentProgram==="raise") {
+  twoInputBox.style.display = 'block';
+}
+else  if (currentProgram === 'trig') {
+  trigInputBox.style.display = "block";
+  } 
+   else {
+    singleInputBox.style.display = 'block';
+  }
+  
+}
+
+function updateOperatorCode() {
+  const a = parseInt(document.getElementById('num1').value || 0);
+  const b = parseInt(document.getElementById('num2').value || 0);
+  const type = document.getElementById('operatorType').value;
+
+  let programCode = "";
+
+  if (type === "arithmetic") {
+    programCode = `#include <stdio.h>\n\nint main() {\n  int a = ${a}, b = ${b};\n  printf("a + b = %d\\n", a + b);\n  printf("a - b = %d\\n", a - b);\n  printf("a * b = %d\\n", a * b);\n  if (b != 0) {\n    printf("a / b = %d\\n", a / b);\n    printf("a %% b = %d\\n", a % b);\n  }\n  return 0;\n}`;
+  }
+  else if (type === "relational") {
+    programCode = `#include <stdio.h>\n\nint main() {\n  int a = ${a}, b = ${b};\n  printf("a == b: %d\\n", a == b);\n  printf("a != b: %d\\n", a != b);\n  printf("a > b : %d\\n", a > b);\n  printf("a < b : %d\\n", a < b);\n  printf("a >= b: %d\\n", a >= b);\n  printf("a <= b: %d\\n", a <= b);\n  return 0;\n}`;
+  }
+  else if (type === "logical") {
+    programCode = `#include <stdio.h>\n\nint main() {\n  int a = ${a}, b = ${b};\n  printf("a && b = %d\\n", a && b);\n  printf("a || b = %d\\n", a || b);\n  printf("!a      = %d\\n", !a);\n  printf("!b      = %d\\n", !b);\n  return 0;\n}`;
+  }
+  else if (type === "bitwise") {
+    programCode = `#include <stdio.h>\n\nint main() {\n  int a = ${a}, b = ${b};\n  printf("a & b  = %d\\n", a & b);\n  printf("a | b  = %d\\n", a | b);\n  printf("a ^ b  = %d\\n", a ^ b);\n  printf("~a     = %d\\n", ~a);\n  printf("a << 1 = %d\\n", a << 1);\n  printf("b >> 1 = %d\\n", b >> 1);\n  return 0;\n}`;
+  }
+
+  document.getElementById('answerBox').textContent = programCode;
+}
+
+
+    function runProgram() {
+      const input = parseInt(document.getElementById('userInput')?.value || 0);
+      const arrayInput = document.getElementById('arrayInput')?.value || "";
+      let output = "";
+
+      if (currentProgram === "factorial") {
+        let fact = 1;
+        for (let i = 1; i <= input; i++) fact *= i;
+        output = `Factorial = ${fact}`;
+      } else if (currentProgram === "fibonacci") {
+        let a = 0, b = 1, c, result = "Fibonacci Series: ";
+        for (let i = 0; i < input; i++) {
+          result += a + " ";
+          c = a + b;
+          a = b;
+          b = c;
+        }
+        output = result;
+      } else if (currentProgram === "reverse") {
+        let rev = 0, temp = input;
+        while (temp !== 0) {
+          rev = rev * 10 + temp % 10;
+          temp = Math.floor(temp / 10);
+        }
+        output = `Reversed Number = ${rev}`;
+      } else if (currentProgram === "palindrome") {
+        let rev = 0, temp = input;
+        while (temp !== 0) {
+          rev = rev * 10 + temp % 10;
+          temp = Math.floor(temp / 10);
+        }
+        output = input === rev ? `${input} is a Palindrome` : `${input} is not a Palindrome`;
+      }
+     else if (currentProgram === "zerocheck") {
+  const numerator = parseFloat(document.getElementById('num1').value);
+  const denominator = parseFloat(document.getElementById('num2').value);
+
+  if (denominator === 0) {
+    output = "Error: Division by zero is not allowed.";
+  } else if (denominator < 0) {
+    let result = numerator / denominator;
+    output = `Warning: Negative denominator detected.\nResult = ${result}`;
+  } else {
+    let result = numerator / denominator;
+    output = `Result = ${result}`;
+  }
+}
+
+
+      else if (currentProgram === "operators") {
+  const a = parseInt(document.getElementById('num1').value);
+  const b = parseInt(document.getElementById('num2').value);
+  const type = document.getElementById('operatorType').value;
+
+  let programCode = '';
+  output = '';
+
+  if (type === "arithmetic") {
+    output += `--- Arithmetic Operators ---\n`;
+    output += `a + b = ${a + b}\n`;
+    output += `a - b = ${a - b}\n`;
+    output += `a * b = ${a * b}\n`;
+    output += b !== 0 ? `a / b = ${Math.floor(a / b)}\n` : "a / b = undefined (div by 0)\n";
+    output += b !== 0 ? `a % b = ${a % b}\n` : "a % b = undefined (mod by 0)\n";
+
+    programCode = `#include <stdio.h>\n\nint main() {\n    int a = ${a}, b = ${b};\n    printf("a + b = %d\\n", a + b);\n    printf("a - b = %d\\n", a - b);\n    printf("a * b = %d\\n", a * b);\n    if (b != 0) {\n        printf("a / b = %d\\n", a / b);\n        printf("a %% b = %d\\n", a % b);\n    } else {\n        printf("Division or modulo by zero is not allowed.\\n");\n    }\n    return 0;\n}`;
+  } 
+  else if (type === "relational") {
+    output += `--- Relational Operators ---\n`;
+    output += `a == b: ${a == b}\n`;
+    output += `a != b: ${a != b}\n`;
+    output += `a > b : ${a > b}\n`;
+    output += `a < b : ${a < b}\n`;
+    output += `a >= b: ${a >= b}\n`;
+    output += `a <= b: ${a <= b}\n`;
+
+    programCode = `#include <stdio.h>\n\nint main() {\n    int a = ${a}, b = ${b};\n    printf("a == b: %d\\n", a == b);\n    printf("a != b: %d\\n", a != b);\n    printf("a > b : %d\\n", a > b);\n    printf("a < b : %d\\n", a < b);\n    printf("a >= b: %d\\n", a >= b);\n    printf("a <= b: %d\\n", a <= b);\n    return 0;\n}`;
+  } 
+  else if (type === "logical") {
+    output += `--- Logical Operators ---\n`;
+    output += `a && b = ${a && b}\n`;
+    output += `a || b = ${a || b}\n`;
+    output += `!a      = ${!a}\n`;
+    output += `!b      = ${!b}\n`;
+
+    programCode = `#include <stdio.h>\n\nint main() {\n    int a = ${a}, b = ${b};\n    printf("a && b = %d\\n", a && b);\n    printf("a || b = %d\\n", a || b);\n    printf("!a      = %d\\n", !a);\n    printf("!b      = %d\\n", !b);\n    return 0;\n}`;
+  } 
+  else if (type === "bitwise") {
+    output += `--- Bitwise Operators ---\n`;
+    output += `a & b  = ${a & b}\n`;
+    output += `a | b  = ${a | b}\n`;
+    output += `a ^ b  = ${a ^ b}\n`;
+    output += `~a     = ${~a}\n`;
+    output += `a << 1 = ${a << 1}\n`;
+    output += `b >> 1 = ${b >> 1}`;
+
+    programCode = `#include <stdio.h>\n\nint main() {\n    int a = ${a}, b = ${b};\n    printf("a & b  = %d\\n", a & b);\n    printf("a | b  = %d\\n", a | b);\n    printf("a ^ b  = %d\\n", a ^ b);\n    printf("~a     = %d\\n", ~a);\n    printf("a << 1 = %d\\n", a << 1);\n    printf("b >> 1 = %d\\n", b >> 1);\n    return 0;\n}`;
+  }
+
+updateOperatorCode();
+
+     
+    }
+    else if (currentProgram === "linearsearch") {
+        const arr = document.getElementById('arrayInput').value.split(',').map(Number);
+        const key = parseInt(document.getElementById('keyInput').value);
+        const index = arr.indexOf(key);
+        output = index !== -1 ? `Element found at index ${index}` : `Element not found`;
+      } else if (currentProgram === "binarysearch") {
+        const arr = document.getElementById('arrayInput').value.split(',').map(Number).sort((a, b) => a - b);
+        const key = parseInt(document.getElementById('keyInput').value);
+        let low = 0, high = arr.length - 1, found = false;
+        while (low <= high) {
+          const mid = Math.floor((low + high) / 2);
+          if (arr[mid] === key) {
+           output = `Sorted array: ${arr.join(', ')}\nElement found at index ${mid}`;
+
+            found = true;
+            break;
+          } else if (arr[mid] < key) {
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+        if (!found) output = `Sorted array: ${arr.join(', ')}\nElement not found`;
+
+      }
+      else if (currentProgram === "bubblesort") {
+        const arr = document.getElementById('arrayInput').value.split(',').map(Number);
+        for (let i = 0; i < arr.length - 1; i++) {
+          for (let j = 0; j < arr.length - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+              [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            }
+          }
+        }
+        output = `Sorted array: ${arr.join(', ')}`;
+      }
+       else if (currentProgram === "pointerarray") {
+    const arrStr = document.getElementById("arrayInput").value;
+    const arr = arrStr.split(",").map(Number);
+    output = "Elements using pointer:\n" + arr.join(" ");
+  }
+else if (currentProgram === "reversearray") {
+  const arr = document.getElementById('arrayInput').value.split(',').map(Number);
+  const reversedArr = [...arr].reverse();
+  output = `Reversed array: ${reversedArr.join(', ')}`;
+}
+// ✅ 2. Use pointer to reverse array
+  else if (currentProgram === "pointerreverse") {
+    const arrStr = document.getElementById("arrayInput").value;
+    const arr = arrStr.split(",").map(Number).reverse();
+    output = "Reversed array:\n" + arr.join(" ");
+  }
+
+  // ✅ 3. Structure sort simulation
+ else if (currentProgram === "pointerbbsort") {
+  // Example input: 64,25,12,22,11
+  const arrStr = document.getElementById("arrayInput").value;
+  let arr = arrStr.split(",").map(Number);
+  let n = arr.length;
+
+  // Bubble Sort using pointer-style logic
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        // Simulating pointer swap
+        let temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+      }
+    }
+  }
+
+  output = "Sorted array: " + arr.join(", ");
+}
+
+
+  // ✅ 4. Compare file contents (simulation only)
+  else if (currentProgram === "filecompare") {
+    const file1 = document.getElementById("file1Input").value.trim();
+const file2 = document.getElementById("file2Input").value.trim();
+
+    output = file1 === file2 ? "Files are the same." : "Files are different.";
+  }
+
+  // ✅ 5. Search word in file (simulation only)
+  else if (currentProgram === "wordcheck") {
+   const fileText = document.getElementById("fileTextInput").value.trim();
+const word = document.getElementById("wordInput").value.trim();
+
+    const words = fileText.split(/\s+/);
+    const count = words.filter(w => w === word).length;
+    output = count > 0 ? `Word '${word}' found ${count} times.` : `Word '${word}' not found.`;
+  }
+ else if (currentProgram === "armstrong") {
+  let temp = input;
+  let sum = 0;
+  let numDigits = input.toString().length;
+
+  while (temp !== 0) {
+    let digit = temp % 10;
+    sum += Math.pow(digit, numDigits);
+    temp = Math.floor(temp / 10);
+  }
+
+  output = (sum === input)
+    ? `${input} is an Armstrong Number`
+    : `${input} is not an Armstrong Number`;
+}else if (currentProgram === "selectionsort") {
+  const inputStr = document.getElementById("arrayInput").value;
+  const arr = inputStr.split(',').map(Number);
+  const n = arr.length;
+
+  for (let i = 0; i < n - 1; i++) {
+    let minIndex = i;
+    for (let j = i + 1; j < n; j++) {
+      if (arr[j] < arr[minIndex]) {
+        minIndex = j;
+      }
+    }
+    // Swap
+    [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];
+  }
+
+  output = `Sorted Array = ${arr.join(', ')}`;
+}
+else if (currentProgram === "linearsearchsorted") {
+  const inputStr = document.getElementById("arrayInput").value;
+  const key = parseInt(document.getElementById("keyInput").value);
+  const arr = inputStr.split(",").map(Number);
+  let found = false;
+  let position = -1;
+
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === key) {
+      found = true;
+      position = i + 1;
+      break;
+    }
+    if (arr[i] > key) break; // Stop early since sorted
+  }
+
+  output = found
+    ? `${key} found at position ${position}`
+    : `${key} not found in the sorted array.`;
+}else if (currentProgram === "insertionsort") {
+  const inputStr = document.getElementById("arrayInput").value;
+  const arr = inputStr.split(',').map(Number);
+  const n = arr.length;
+
+  for (let i = 1; i < n; i++) {
+    let key = arr[i];
+    let j = i - 1;
+
+    while (j >= 0 && arr[j] > key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = key;
+  }
+
+  output = `Sorted Array = ${arr.join(', ')}`;
+}else if (currentProgram === "minmax") {
+  const inputStr = document.getElementById("arrayInput").value;
+  const arr = inputStr.split(",").map(Number);
+  
+  if (arr.length === 0) {
+    output = "Please enter a valid array.";
+  } else {
+    let min = arr[0];
+    let max = arr[0];
+
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] < min) min = arr[i];
+      if (arr[i] > max) max = arr[i];
+    }
+
+    output = `Minimum = ${min}\nMaximum = ${max}`;
+  }
+}else if (currentProgram === "arraysum") {
+  const inputStr = document.getElementById("arrayInput").value;
+  const arr = inputStr.split(",").map(Number);
+  const sum = arr.reduce((acc, num) => acc + num, 0);
+  output = `Sum of all elements = ${sum}`;
+}
+else if (currentProgram === "prime") {
+  const num = parseInt(document.getElementById("userInput").value);
+  let isPrime = true;
+
+  if (num <= 1) {
+    isPrime = false;
+  } else {
+    for (let i = 2; i <= Math.floor(num / 2); i++) {
+      if (num % i === 0) {
+        isPrime = false;
+        break;
+      }
+    }
+  }
+
+  output = isPrime
+    ? `${num} is a Prime Number.`
+    : `${num} is not a Prime Number.`;
+}else if (currentProgram === "matrixinput") {
+  const inputStr = document.getElementById("arrayInput").value.trim();
+  const flat = inputStr.split(",").map(Number);
+
+  if (flat.length !== 9) {
+    output = "Please enter exactly 9 numbers (comma-separated) for the 3x3 matrix.";
+  } else {
+    let matrix = "", index = 0;
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        matrix += flat[index++] + "\t";
+      }
+      matrix += "\n";
+    }
+    output = `The 3x3 Matrix is:\n${matrix}`;
+  }
+}if (currentProgram === "heron") {
+    const a = num1;
+    const b = num2;
+    const c = parseFloat(prompt("Enter third side:"));
+    const s = (a + b + c) / 2;
+    const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+    output = `Area of triangle = ${area.toFixed(2)}`;
+  } 
+  else if (currentProgram === "ap") {
+    const d = parseFloat(prompt("Enter common difference:"));
+    const n = parseInt(prompt("Enter number of terms:"));
+    let series = "Arithmetic Progression: ";
+    for (let i = 0; i < n; i++) {
+      series += `${num1 + i * d} `;
+    }
+    output = series.trim();
+  } 
+ else if (currentProgram === "trig") {
+  let angle = parseFloat(document.getElementById("angleInput").value);
+  let radians = angle * (Math.PI / 180);
+  let result = `
+sin(${angle}) = ${Math.sin(radians).toFixed(4)}
+cos(${angle}) = ${Math.cos(radians).toFixed(4)}
+tan(${angle}) = ${Math.tan(radians).toFixed(4)}
+log(${angle}) = ${angle > 0 ? Math.log(angle).toFixed(4) : "undefined (log of non-positive number)"}
+  `;
+  output = result;
+}
+
+  else if (currentProgram === "switchcalc") {
+    const operator = prompt("Enter operator (+, -, *, /):");
+    switch(operator) {
+      case '+': output = `${num1} + ${num2} = ${num1 + num2}`; break;
+      case '-': output = `${num1} - ${num2} = ${num1 - num2}`; break;
+      case '*': output = `${num1} * ${num2} = ${num1 * num2}`; break;
+      case '/':
+        output = num2 !== 0 ? `${num1} / ${num2} = ${(num1 / num2).toFixed(2)}` : "Division by zero not allowed";
+        break;
+      default: output = "Invalid operator";
+    }
+  }
+  else if (currentProgram === "diagonalsum") {
+    const values = arrayInput.split(',').map(Number);
+    const size = Math.sqrt(values.length);
+    if (size % 1 !== 0) {
+      output = "Please enter perfect square number of elements (e.g. 4, 9, 16)";
+    } else {
+      let sum = 0;
+      for (let i = 0; i < size; i++) {
+        sum += values[i * size + i];
+      }
+      output = `Sum of main diagonal = ${sum}`;
+    }
+  }
+ else if (currentProgram === "wordcount") {
+ const inputStr = document.getElementById("fileText").value.trim();
+
+  console.log("Input string:", inputStr);  // debug log
+  const words = inputStr.split(/\s+/);
+  const count = words.filter(word => word.length > 0).length;
+  output = `Number of words = ${count}`;
+}
+
+else if (currentProgram === "vowelsconsonants") {
+  const inputStr = document.getElementById("fileText").value.trim().toLowerCase();
+  console.log("Input string:", inputStr);  // debug log
+  let vowels = 0, consonants = 0;
+  for (let ch of inputStr) {
+    if (/[a-z]/.test(ch)) {
+      if ('aeiou'.includes(ch)) vowels++;
+      else consonants++;
+    }
+  }
+  output = `Vowels = ${vowels}\nConsonants = ${consonants}`;
+}
+else if (currentProgram === "sumofdigits") {
+  let num = parseInt(document.getElementById("userInput").value);
+  let sum = 0;
+
+  while (num !== 0) {
+    sum += num % 10;
+    num = Math.floor(num / 10);
+  }
+
+  output = `Sum of digits = ${sum}`;
+}
+else if (currentProgram === "factorialag") {
+  function factorial(n) {
+    if (n === 0 || n === 1) return 1;
+    return n * factorial(n - 1);
+  }
+  output = `Factorial = ${factorial(input)}`;
+}
+else if (currentProgram === "fibonacciag") {
+  function fibonacci(n) {
+    if (n === 0) return 0;
+    if (n === 1) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+  }
+
+  let result = "Fibonacci Series: ";
+  for (let i = 0; i < input; i++) {
+    result += fibonacci(i) + " ";
+  }
+  output = result.trim();
+}
+else if (currentProgram === "primeag") {
+  function isPrime(n, i = 2) {
+    if (n <= 2) return n === 2;
+    if (n % i === 0) return false;
+    if (i * i > n) return true;
+    return isPrime(n, i + 1);
+  }
+
+  output = isPrime(input)
+    ? `${input} is a Prime Number`
+    : `${input} is not a Prime Number`;
+}
+else if (currentProgram === "ackermann") {
+  const m = parseInt(document.getElementById('num1').value);
+  const n = parseInt(document.getElementById('num2').value);
+
+  function ackermann(m, n) {
+    if (m === 0) return n + 1;
+    else if (m > 0 && n === 0) return ackermann(m - 1, 1);
+    else return ackermann(m - 1, ackermann(m, n - 1));
+  }
+
+  try {
+    const result = ackermann(m, n);
+    output = `Ackermann(${m}, ${n}) = ${result}`;
+  } catch (e) {
+    output = "Error: Input values too large or recursion too deep!";
+  }
+}else if (currentProgram === "raise") {
+  const base = parseInt(document.getElementById("num1").value);
+  const exponent = parseInt(document.getElementById("num2").value);
+
+  function power(b, e) {
+    if (e === 0) return 1;
+    return b * power(b, e - 1);
+  }
+
+  const result = power(base, exponent);
+  output = `${base} raised to the power ${exponent} is: ${result}`;
+}
+
+    
+  };
+ 
+  </script>
+  
+</body>
+</html>
